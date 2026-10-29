@@ -1,0 +1,10 @@
+# Binaries and object files
+*.o
+email_inbox
+
+# Editor/OS artifacts
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
