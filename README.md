@@ -73,10 +73,3 @@ make clean
 ```
 
 ---
-
-## 🤝 Development Conventions & Interface Contract
-
-1. **Date Format:** Strictly use `YYYY-MM-DD` (e.g., `2026-10-29`). This enables straightforward chronological comparisons via `strcmp()`.
-2. **Memory Safety:** Every `malloc` must be verified (`NULL` check), and all nodes must be deallocated via `freeMemory()` upon exit (verified clean under Valgrind).
-3. **Identifier Integrity:** Message IDs auto-increment and cannot be modified by user inputs after creation.
-4. **Header Agreement:** Do not alter `inbox.h` without team consensus.
