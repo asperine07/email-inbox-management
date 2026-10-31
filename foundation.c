@@ -14,7 +14,7 @@ typedef struct email {
  char subject[32];
  char body[256];
  struct date r_date;
- bool r_status;
+ bool r_status;//if (r_status==true) the email was read , if (r_status==false) the email unread //
  struct email *next;
 }email;
 // check if the list is empty //
