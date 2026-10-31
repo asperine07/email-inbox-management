@@ -18,7 +18,7 @@ typedef struct email {
  struct email *next;
 }email;
 // check if the list is empty //
-bool isempty(email *p){
+bool isEmpty(email *p){
 if(p==NULL){
 return true ;
 }else{
@@ -26,7 +26,7 @@ return false ;
 }
 }
 // display all the list //
-void displayall(email *p){
+void displayAll(email *p){
 email *j;
 char read[10];
 int i=0;
