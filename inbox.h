@@ -14,10 +14,10 @@ typedef struct email {
  char subject[32];
  char body[256];
  struct date r_date;
- bool r_status;
+ bool r_status;// (r_status==true) the email was read , if (r_status==false) the email unread //
  struct email *next;
 }email;
-isEmpty(email *p);// check if the list is empty //
+isEmpty(email *p);// check if the list is empty if it's empty it return true else return false //
 displayAll(email *p).//display all the list and print info //
 /* ========================================================
  * MEMBER B: Insertion & Deletion (insertion.c)
