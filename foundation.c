@@ -18,7 +18,7 @@ typedef struct email {
  struct email *next;
 }email;
 // check if the list is empty //
-bool is_empty(email *p){
+bool isempty(email *p){
 if(p==NULL){
 return true ;
 }else{
