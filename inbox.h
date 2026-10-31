@@ -17,8 +17,8 @@ typedef struct email {
  bool r_status;
  struct email *next;
 }email;
-is_empty(email *p);// check if the list is empty //
-displayall(email *p).//display all the list and print info //
+isEmpty(email *p);// check if the list is empty //
+displayAll(email *p).//display all the list and print info //
 /* ========================================================
  * MEMBER B: Insertion & Deletion (insertion.c)
  * ======================================================== */
