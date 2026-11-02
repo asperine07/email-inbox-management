@@ -74,3 +74,15 @@ void edit_by_id(email *head,int ID){
             printf("match not found\n");
 
 }
+void read_by_id(email *head,int ID){
+    email *temp;
+    temp=head;
+     while (temp!=NULL){
+            if (temp->id==ID){
+                    temp->r_status=true;
+                    return;
+            }
+            temp=temp->next;
+     }
+      printf("match not found\n");
+}
