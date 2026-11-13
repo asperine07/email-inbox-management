@@ -65,18 +65,6 @@ typedef struct inbox {
 } inbox;
 ```
 
-### 2. Multi-Scenario Test Structure (`test_case`)
-A linked list of inboxes allowing on-the-fly switching between test scenarios:
-```c
-typedef struct test_case {
-    int case_id;
-    char title[64];
-    char description[128];
-    inbox *head;
-    struct test_case *next;
-} test_case;
-```
-
 ---
 
 ## 👥 Team Roles & Responsibilities
