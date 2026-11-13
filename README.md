@@ -3,30 +3,91 @@
 > **Course Project:** Data Structures and Algorithms (ASD3) — Project 14  
 > **Language:** C  
 > **Core Data Structure:** Dynamic Singly Linked List  
-> **Target Audience:** Academic Project (Team of 4 Junior Developers)
+> **Architecture:** Decoupled `src/backend` + `src/tui` with `include/inbox.h`
 
 ---
 
-## 📌 Project Overview
-The objective of this project is to develop an interactive console application (CLI) in C that simulates an email inbox. Messages are dynamically allocated and managed in memory using a **singly linked list**.
+## 📌 Architecture Overview
 
-Each email record includes:
-- **Identifier (`id`)**: Unique auto-incremented integer
-- **Sender (`sender`)**: Sender's email/name string
-- **Subject (`subject`)**: Topic/subject line string
-- **Date Received (`date`)**: Format `YYYY-MM-DD` (for accurate alphabetical sorting)
-- **Read Status (`read_status`)**: `0` for Unread, `1` for Read
+The system strictly decouples the data structure and business logic (Back-end) from the user interface (TUI) via a shared header contract:
+
+```
+┌──────────────────────────────────────────────────────────────────┐
+│                      TUI PRESENTATION LAYER                      │
+│            Location: src/tui/tui.c, include/tui.h                │
+│       • ncurses-driven split-pane interface                      │
+│       • Test Case Scenario Switcher (Tab / Hotkeys)              │
+└─────────────────────────────────┬────────────────────────────────┘
+                                  │
+                                  ▼
+┌──────────────────────────────────────────────────────────────────┐
+│                SHARED CONTRACT: include/inbox.h                  │
+│       • Models: date, Email, inbox (Node)                        │
+│       • Multi-scenario list: test_case                           │
+│       • Back-end API Declarations                                │
+└─────────────────────────────────┬────────────────────────────────┘
+                                  │
+                                  ▼
+┌──────────────────────────────────────────────────────────────────┐
+│                       BACK-END ENGINE LAYER                      │
+│                     Location: src/backend/                       │
+│       • Member A (foundation.c): Traversal & Memory Cleanup      │
+│       • Member B (insertion.c):  Insertion & Deletion            │
+│       • Member C (search.c):     Search & Message Modification   │
+│       • Member D (sort.c):       Chronological Merge Sort        │
+└──────────────────────────────────────────────────────────────────┘
+```
+
+---
+
+## 🧱 Data Structures
+
+### 1. Email Message & Node (`include/inbox.h`)
+```c
+typedef struct date {
+    int year;
+    int month;
+    int day;
+} date;
+
+typedef struct Email {
+    int id;
+    char s_name[32];
+    char subject[32];
+    char body[256];
+    struct date r_date;
+    bool r_status; // true = read, false = unread
+} Email;
+
+typedef struct inbox {
+    Email email;
+    struct inbox *next;
+} inbox;
+```
+
+### 2. Multi-Scenario Test Structure (`test_case`)
+A linked list of inboxes allowing on-the-fly switching between test scenarios:
+```c
+typedef struct test_case {
+    int case_id;
+    char title[64];
+    char description[128];
+    inbox *head;
+    struct test_case *next;
+} test_case;
+```
 
 ---
 
 ## 👥 Team Roles & Responsibilities
 
-| Member | Focus / Role | Assigned Code Files & Tasks | Report Contribution |
+| Member | Focus / Role | File Location | Key Functions |
 |---|---|---|---|
-| **Member A** | **The Skeleton Builder** | Data structure definition (`inbox.h`), list initialization, `isEmpty`, `displayAll`, `displayUnread`, `countMessages`, `countUnread`, `freeMemory` (`foundation.c`) | Preliminaries, **Chapter 1** (Introduction), **Conclusion**, Report integration |
-| **Member B** | **The Builder & Destroyer** | Memory allocation & node creation, `addMessage` (insert at head), `insertAtEnd`, `insertAtPosition`, and `deleteMessage` with edge-case handling (`insertion.c`) | **Chapter 2** (Requirements Analysis & Specification) |
-| **Member C** | **The Detective & UI** | `searchBySender`, `searchBySubject`, `markAsRead`, `modifyMessage`, interactive loop `mainMenu` (`search.c`, `main.c`) | **Chapter 3** (Solution Design, Flowcharts & Pseudocode) |
-| **Member D** | **The Strategist & Quality** | Sorting algorithms `sortByDateAsc`, `sortByDateDesc`, `sortByDate` (`sort.c`) | **Chapter 4** (Implementation), **Chapter 5** (Testing), **Chapter 6** (Time Complexity Analysis) |
+| **Member A** | **Foundation & Memory** | `src/backend/foundation.c` | `isEmpty`, `displayAll`, `countMessages`, `countUnread`, `freeMemory` |
+| **Member B** | **Insertion & Deletion** | `src/backend/insertion.c` | `addMessage`, `insertAtEnd`, `deleteMessageById` |
+| **Member C** | **Search & Modification** | `src/backend/search.c` | `searchBySender`, `searchBySubject`, `markAsRead`, `editById` |
+| **Member D** | **Sorting Algorithms** | `src/backend/sort.c` | `sortByDateAsc`, `sortByDateDesc` (Merge Sort) |
+| **TUI Layer**| **Presentation** | `src/tui/tui.c`, `src/main.c` | Split panels, keyboard navigation, scenario switcher |
 
 ---
 
@@ -34,14 +95,20 @@ Each email record includes:
 
 ```text
 .
-├── Makefile             # Build automation script
-├── README.md            # Project guide, role definitions, and specs
-├── inbox.h              # Shared header file (data structures & function contracts)
-├── main.c               # Program entry point (runs the interactive CLI loop)
-├── foundation.c         # Member A: Basic list management & traversal
-├── insertion.c          # Member B: Insertion (head/end/position) & deletion
-├── search.c             # Member C: Search, modification, and main menu
-└── sort.c               # Member D: Chronological sorting (ascending / descending)
+├── Makefile                     # Build system (creates obj/, links -lncurses)
+├── README.md                    # Project documentation
+├── include/                     # Public header files
+│   ├── inbox.h                  # Core data structures and backend contracts
+│   └── tui.h                    # TUI definitions and menu signatures
+└── src/                         # Source code
+    ├── main.c                   # Application entry point
+    ├── backend/                 # Core singly linked list operations
+    │   ├── foundation.c         # Member A: Traversal & Memory
+    │   ├── insertion.c          # Member B: Insertion & Deletion
+    │   ├── search.c             # Member C: Search & Edit
+    │   └── sort.c               # Member D: Chronological Merge Sort
+    └── tui/                     # Interactive UI
+        └── tui.c                # ncurses split-screen implementation
 ```
 
 ---
@@ -49,27 +116,23 @@ Each email record includes:
 ## ⚙️ Building and Running
 
 ### Prerequisites
-- GCC compiler (`gcc`)
-- Make utility (`make`)
+- GCC (`gcc`)
+- Make (`make`)
+- ncurses development library (`libncurses-dev` or `ncurses-devel`)
 
-### Compile
-Run the following in the repository root:
+### Build
 ```bash
 make
-```
-Or manually with GCC:
-```bash
-gcc -Wall -Wextra -std=c99 -o email_inbox main.c foundation.c insertion.c search.c sort.c
 ```
 
 ### Run
 ```bash
+make run
+# or
 ./email_inbox
 ```
 
-### Clean Build Files
+### Clean
 ```bash
 make clean
 ```
-
----
