@@ -9,6 +9,25 @@
 #include<stdbool.h>
 #include<string.h>
 
+typedef struct date {
+    int year;
+    int month;
+    int day;
+} date;
+typedef struct Email {
+
+    int id;
+    char s_name[32];
+    char subject[32];
+    char body[256];
+    struct date r_date;
+    bool r_status; // r_status==true the email was read , else the email unr  ead //
+} Email;
+
+typedef struct inbox {
+    Email email;
+    struct inbox *next;
+} inbox;
 
 
 /* ========================================================
@@ -16,7 +35,7 @@
  * ======================================================== */
 #include <time.h>   
 extern int Id;
-void addMessage(email **head, email **tail);
+
 /* ========================================================
  * MEMBER C: Search, Modification & UI (search.c)
  * ======================================================== */
