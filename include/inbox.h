@@ -9,6 +9,7 @@
 #include<stdbool.h>
 #include<string.h>
 
+// The content struct
 typedef struct date {
     int year;
     int month;
@@ -24,16 +25,22 @@ typedef struct Email {
     bool r_status; // r_status==true the email was read , else the email unr  ead //
 } Email;
 
+// The node architeture 
 typedef struct inbox {
     Email email;
     struct inbox *next;
 } inbox;
 
+// Test cases node
+typedef struct test_case{
+    inbox *cases;
+    struct test_case *next;
+} test_case;
 
 /* ========================================================
  * MEMBER B: Insertion & Deletion (insertion.c)
  * ======================================================== */
-#include <time.h>   
+
 extern int Id;
 
 /* ========================================================
