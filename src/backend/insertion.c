@@ -20,6 +20,7 @@ inbox* add_message(inbox *head, Email email) {
     if(new == NULL) return NULL;
     new->email = email;
     new->email.id = Id;
+    new->email.r_status = false;
     new->next = head;
     head = new;
     Id++;
@@ -38,6 +39,7 @@ inbox* insert_at_end(inbox *head, Email email) {
     }
     new->email = email;
     new->email.id = Id;
+    new->email.r_status = false;
     temp->next = new;
     new->next = NULL;
     Id++;
@@ -65,6 +67,7 @@ inbox* insert_at_id(inbox *head, Email email, int id, int flag) {
     temp = head;
     new->email = email;
     new->email.id = Id;
+    new->email.r_status = false;
     while(temp->next->email.id != id) {
         temp = temp->next;
     }
