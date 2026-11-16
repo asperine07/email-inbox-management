@@ -1,44 +1,70 @@
 #include "inbox.h"
-#include<stdio.h>
-#include<stdlib.h>
-#include<stdbool.h>
-#include<string.h>
-
 /*
  * Member A: Foundation & Memory Management
  */
 
-// Check if the list is empty //
-bool isEmpty(email *p){
-    if(p == NULL) {
-        return true ;
+// I use this function to create a list that has only unread messages then return the head of it to use it in frontend part.
+//The static keyword is to preserving the temp varaible value to use it again then update it.
+inbox* list(inbox *new_head, Email email) {
+    inbox *new;
+    static inbox *temp;
+    new = (inbox*)malloc(sizeof(inbox));
+    if(new == NULL) return NULL;
+    new->email = email;
+    new->next = NULL;
+    if(new_head == NULL) {
+        new_head = new;
+        temp = new;
     } else {
-        return false ;
+        temp->next = new;
+        temp = new;
     }
+    return new_head;
 }
 
-// display all the list
-void displayAll(email *p){
-    email *temp;
-    char read[8];
-    int i = 0;
-    if(p == NULL){
-        printf(" The list is empty \n");
-        return;
-    }
-    temp = p;
+bool is_empty(inbox *head) {
+    if(head == NULL) return true;
+    return false;
+} 
 
-    while(temp != NULL){
-        i++;
-	    if(temp->r_status == true){
-		    strcpy(read,"Read");
-	    } else {
-		    strcpy(read,"Unread");
-	    }
-	    printf("the %d email \n",i);
-	    printf("ID: %d || sender: %s || subject: %s || date : %d-%d-%d || read status: %s \n",temp->id, temp->s_name, temp->subject, temp->r_date.year ,temp->r_date.month, temp->r_date.day, read);
-	    printf("The body is : \n");
-	    printf("%s \n",temp->body);
-	    temp = temp->next;
+// Return the head of the new unread list
+inbox* unread_messages(inbox *head) {
+    inbox *unread_head = NULL;
+    while(head != NULL) {
+        if(head->email.r_status == false) {
+            unread_head = list(unread_head, head->email);
+        }
+        head = head->next;
+    }
+    return unread_head;
+}
+
+// Count total messages
+int count_messages(inbox *head) {
+    int count_total = 0;
+    while(head != NULL) {
+        count_total++;
+        head = head->next;
+    }
+    return count_total;
+}
+
+// Count unread messages
+int count_unread(inbox *head) {
+    int count_unread = 0;
+    while(head != NULL) {
+        if(head->email.r_status == false) count_unread++;
+        head = head->next;
+    }
+    return count_unread;
+}
+// Free All nodes
+void free_memory(inbox **head) {
+    inbox *temp;
+    while(*head != NULL) {
+    temp = *head;
+    *head = (*head)->next;
+    free(temp);
+    temp = NULL;
     }
 }
