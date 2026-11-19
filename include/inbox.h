@@ -32,17 +32,17 @@ typedef struct inbox {
 } inbox;
 
 // Frontend suggestion
-typedef struct head_pack{
-    inbox main_head;
+typedef struct head_pack {
+    inbox *main_head;
     int total_emails;
 } head_pack;
 
 // Test case node
-typedef struct test_case{
+typedef struct test_case {
     char test_case_name[32];
     head_pack *cases;
     struct test_case *next;
-}test_case;
+} test_case;
 
 /* ========================================================
  * MEMBER A: Foundation & Memory Management (foundation.c)
