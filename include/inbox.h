@@ -17,7 +17,6 @@ typedef struct date {
 
 // Email structure
 typedef struct Email {           
-
     int id;
     char s_name[32];
     char subject[32];
@@ -32,11 +31,18 @@ typedef struct inbox {
     struct inbox *next;
 } inbox;
 
-// Test cases node
+// Frontend suggestion
+typedef struct head_pack{
+    inbox main_head;
+    int total_emails;
+} head_pack;
+
+// Test case node
 typedef struct test_case{
-    inbox *cases;
+    char test_case_name[32];
+    head_pack *cases;
     struct test_case *next;
-} test_case;
+}test_case;
 
 /* ========================================================
  * MEMBER A: Foundation & Memory Management (foundation.c)
@@ -93,7 +99,7 @@ inbox* delete_at_end(inbox *head);
 inbox* delete_at_id(inbox *head, int id);
 
 /* ========================================================
- * MEMBER C: Search, Modification & UI (search.c)
+ * MEMBER C: Search, Modification (search.c)
  * ======================================================== */
 
 // Create the list of emails was sending by the same sender and return the h  ead of it.
@@ -124,4 +130,13 @@ inbox* sort_by_date_asc(inbox *head);
 // Sort the emails from newest to oldest
 // Return the head of a sorted list
 inbox* sort_by_date_desc(inbox* head);
+
+// history.c file
+extern inbox *stack_head;
+
+// Push to the stack 
+void push(inbox *current_head);
+
+// Free the stack by calling this function when you call push only without poping
+void free_all();
 #endif // INBOX_H

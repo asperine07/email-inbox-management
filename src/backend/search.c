@@ -1,7 +1,7 @@
 #include "inbox.h"
 
 /*
- * Member C: Search, Modification & Interactive CLI Menu
+ * Member C: Search & Modification
  */
 
 // List to create the emails was sending by a sender
