@@ -33,8 +33,8 @@ typedef struct inbox {
 
 // Frontend suggestion
 typedef struct head_pack {
-    inbox *main_head;
     int total_emails;
+    inbox *main_head;
 } head_pack;
 
 // Test case node
