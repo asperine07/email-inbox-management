@@ -8,7 +8,6 @@
 #include<string.h>
 
 // General structure of node
-
 typedef struct date {            
     int year;                    
     int month;                   
@@ -47,6 +46,7 @@ typedef struct test_case {
 /* ========================================================
  * MEMBER A: Foundation & Memory Management (foundation.c)
  * ======================================================== */
+
 //Create an emapty list (I really don't why this function exist but I saw it as a req in common specification)
 inbox* create_empty_list(inbox *head);
 
@@ -65,6 +65,7 @@ int count_unread(inbox *head);
 // Here you should pass the variable by address using & e.g: free_memory(&head).
 // To free all nodes
 void free_memory(inbox **head);
+
 /* ========================================================
  * MEMBER B: Insertion & Deletion (insertion.c)
  * ======================================================== */
@@ -131,12 +132,35 @@ inbox* sort_by_date_asc(inbox *head);
 // Return the head of a sorted list
 inbox* sort_by_date_desc(inbox* head);
 
-// history.c file
+/*===========================================================
+ * MEMBER backend: create test cases to frontend (history.c)  
+ *=========================================================== */
+
+// Stack head to use it in many places in history.c
 extern inbox *stack_head;
+
+// Remove varaible to decide when pop the stack
+extern int rm;
 
 // Push to the stack 
 void push(inbox *current_head);
 
+// Pop from the stack and remove auto.
+// Berofe closing the program you should call free_all() to free the stack 
+inbox* pop();
+
+// Add a case using head
+// The ref_pointer to decide where you will Add
+// The flag to decide if above or below (1 means up / 0 means down)
+void add_case(test_case **head_cases, test_case *ref_pointer, char test_case_name[32], int flag);
+
+// Delete a cases using it's ref_pointer
+void delete_case(test_case **head_cases, test_case *ref_pointer);
+
 // Free the stack by calling this function when you call push only without poping
 void free_all();
+
+// Free all cases node from memory when you exit from program
+void free_all_case(test_case **head_cases);
+
 #endif // INBOX_H
