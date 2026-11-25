@@ -610,18 +610,8 @@ void fill_window(test_case **screen,WINDOW *scr,int select,int *position){
 				save();
 	}
 
-
-
-
-
         refresh();
 	}
-
-
-    	    
-
-
-
 }
 
 void init_see_email(inbox *p, inbox **screen){
@@ -660,9 +650,6 @@ void in_sender(WINDOW *leg,char *c_name,int *flag){         //changed
     read_TUI(leg,c_name,32,x,y+1,flag);
     curs_set(0);
 
-
-
-
 }
 void in_subject(WINDOW *leg,char *c_name,int *flag){         //changed
     werase(leg);
@@ -680,19 +667,7 @@ void in_subject(WINDOW *leg,char *c_name,int *flag){         //changed
     read_TUI(leg,c_name,32,x,y+1,flag);
     curs_set(0);
 
-
-
-
 }
-
-
-
-
-
-
-
-
-
 
 void print_leg_email(WINDOW *leg){                           //changed
     werase(leg);
@@ -753,13 +728,13 @@ void print_empty_email(WINDOW *leg){								//changed
 }
 void print_count_emails(WINDOW *leg,int x){
 	werase(leg);
-	mvwprintw(leg,0,0,"all_emails=%d   ",x);
+	mvwprintw(leg,0,0,"all_emails == %d   ",x);
 	
 	return;
 }
 void print_count_unread(WINDOW *leg,int x){
 	werase(leg);
-	mvwprintw(leg,0,0,"unread_emails=%d   ",x);
+	mvwprintw(leg,0,0,"unread_emails == %d   ",x);
 	
 	return;
 }	
@@ -776,9 +751,6 @@ void up_down_sort(WINDOW *leg){
     wattroff(leg,COLOR_PAIR(5));
     return;
 }
-
-
-
 
 
 void fill_window_email(inbox **screen,WINDOW *scr,int select_2,int *position){      //changed
@@ -906,6 +878,9 @@ void fill_window_email(inbox **screen,WINDOW *scr,int select_2,int *position){  
 		flag_ser = &flag_serch;
 		mvprintw(12,COLS/5," folder: %s",head_test->test_case_name);
 		refresh();
+
+		
+
 		init_see_email(first,see_now);
 		while(1){
 			init_see_email(first,see_now);                   //redandant decide later
@@ -927,6 +902,10 @@ void fill_window_email(inbox **screen,WINDOW *scr,int select_2,int *position){  
 								*phase=3;
 								passed=NULL;
 								return;
+								
+
+								
+
 						}else if(key==27){
 									*phase=0;
 									return;
@@ -1062,7 +1041,7 @@ void fill_window_email(inbox **screen,WINDOW *scr,int select_2,int *position){  
 					if (flag_serch){
 						
 						//in_subject(legend,buff,flag_ser);
-						serch_head_phase->main_head=search_by_sender(main_head_phase->main_head,buff);
+						serch_head_phase->main_head=search_by_subject(main_head_phase->main_head,buff);
 						serch_head_phase->total_emails=count_messages(serch_head_phase->main_head);
 						first_2=serch_head_phase->main_head;
 						first=see_now[0];
@@ -1406,7 +1385,10 @@ void menu_inspect(int *phase){
 				*phase=2;
 				return;
 					
-		}			
+		}
+			
+				
+				
 	}
 	free(Flag);
 }
@@ -1438,7 +1420,9 @@ int main(void) {
 	while(1){
 		if(*phase_global==1){
 			test_case_meneu(phase_global);
-			first=main_head_phase->main_head;
+			if(main_head_phase){
+				first=main_head_phase->main_head;
+			}
 		}else if (*phase_global==0){
 			return 0;
 		}else if(*phase_global==2){
@@ -1452,7 +1436,7 @@ int main(void) {
 			
 		}
 	}
-
+   
 endwin();
     return 0;
 
