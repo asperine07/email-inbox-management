@@ -50,7 +50,7 @@ typedef struct test_case {
 // Create an emapty list -I really don't know why- .I think this function exist becuase I saw it as a req in common specification)
 inbox* create_empty_list(inbox *head);
 
-// You get true (is empty) or false (ins't)
+// You get true (is empty) or false (ins't).
 bool is_empty(inbox *head);
 
 // This function return a head of unread's list so you should create
