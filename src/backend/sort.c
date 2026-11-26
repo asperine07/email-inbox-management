@@ -1,6 +1,6 @@
 #include "inbox.h"
 /*
- * Member D: Sorting Operations
+ * Sorting Operations
  */
 
 // Ascending order
@@ -74,7 +74,7 @@ inbox* merge_descending(inbox *first, inbox *second) {
       uint32_t date1 = first->email.r_date.year * 10000 + first->email.r_date.month * 100 + first->email.r_date.day;
       uint32_t date2 = second->email.r_date.year * 10000 + second->email.r_date.month * 100 + second->email.r_date.day;
                                                                                                                          
-      if(date1 > date2) {                                                                                                          
+      if(date1 >= date2) {                                                                                                          
           // Run the function recursively until the base condition is true 
           // then go up and link the addresses 
           first->next = merge_descending(first->next, second);

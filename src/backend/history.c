@@ -1,6 +1,6 @@
 #include "inbox.h"
 
-//Initialize that variable
+// Initialize that variable
 inbox *stack_head = NULL;
 int rm = 0;
 // Push to the stack

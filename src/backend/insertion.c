@@ -1,6 +1,6 @@
 #include "inbox.h"
 /*
- * MEMBER B: Insertion & Deletion (insertion.c)
+ * Insertion & Deletion (insertion.c)
  */
 
 // Inisialize the Id
@@ -46,11 +46,12 @@ inbox* insert_at_end(inbox *head, Email email) {
     return head; 
 }
 
-// Insert at position using the identifier(id), before/after it using flag.
-// Return NULL if: head is null or id doesn't exist or memory allocation failed
+// Insert at position using the identifier(id), 1 before/ 0 after it using flag.
+// Return NULL if id doesn't exist or memory allocation failed
 inbox* insert_at_id(inbox *head, Email email, int id, int flag) {
     if(is_empty(head)) return add_message(head, email);
     if(head->email.id == id && flag == 1) return add_message(head, email);
+    if(head->email.id == id && flag == 0 && head->next == NULL) return insert_at_end(head, email);
     if(id > Id - 1) return NULL;
     if(id <= 0 ) return NULL;
     bool exist_id = false;
@@ -68,14 +69,14 @@ inbox* insert_at_id(inbox *head, Email email, int id, int flag) {
     new->email = email;
     new->email.id = Id;
     new->email.r_status = false;
-    while(temp->next->email.id != id) {
+    while(temp->email.id != id && temp->next->email.id != id) {
         temp = temp->next;
     }
     if (flag == 1) {
         new->next = temp->next;
         temp->next = new;
     } else {
-        temp = temp->next;
+        if(temp != head) temp = temp->next;
         new->next = temp->next;
         temp->next = new;
     }
@@ -98,6 +99,7 @@ inbox* delete_at_head(inbox *head) {
 // Return null if it doesn't exist
 inbox* delete_at_end(inbox *head) {
     if(is_empty(head)) return NULL;
+    if(head->next == NULL) return delete_at_head(head);
     inbox *temp, *prev;
     temp = head;
     while(temp->next != NULL) {
@@ -110,18 +112,21 @@ inbox* delete_at_end(inbox *head) {
     return head;
 }
 
-// Delete an email using its id or return null is the head is null or the id doesn't exist
+// Delete an email using its id or return null if the head is null or the id doesn't exist
 inbox* delete_at_id(inbox *head, int id) {
+    
     if(is_empty(head)) return NULL;
     if(id > Id - 1) return NULL;
     if(id <= 0) return NULL;
     bool exist_id = false;
     inbox *temp = head;
+    if(head->email.id == id) return delete_at_head(head);
     while(temp != NULL) {
         if(id == temp->email.id) exist_id = !exist_id;
         temp = temp->next;
     }
     if(!exist_id) return NULL;
+
     inbox *prev;
     temp = head;
     while(temp->email.id != id) {

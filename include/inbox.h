@@ -44,10 +44,10 @@ typedef struct test_case {
 } test_case;
 
 /* ========================================================
- * MEMBER A: Foundation & Memory Management (foundation.c)
+ * Foundation & Memory Management (foundation.c)
  * ======================================================== */
 
-//Create an emapty list (I really don't why this function exist but I saw it as a req in common specification)
+// Create an emapty list -I really don't know why- .I think this function exist becuase I saw it as a req in common specification)
 inbox* create_empty_list(inbox *head);
 
 // You get true (is empty) or false (ins't)
@@ -67,7 +67,7 @@ int count_unread(inbox *head);
 void free_memory(inbox **head);
 
 /* ========================================================
- * MEMBER B: Insertion & Deletion (insertion.c)
+ * Insertion & Deletion (insertion.c)
  * ======================================================== */
 
 // Use extern to increase it from multi files
@@ -82,9 +82,9 @@ inbox* add_message(inbox *head, Email email);
 inbox* insert_at_end(inbox *head, Email email);
 
 // Insert at position using the identifier(id)
-// Flag is 0 means before and 1 means after
+// Flag is 1 means before and 0 means after
 // Return head when success
-// Return NULL if: head is null or id doesn't exist or memory allocation fai  led
+// Return NULL if id doesn't exist or memory allocation fai  led
 inbox* insert_at_id(inbox *head, Email email, int id, int flag);
 
 // Delete the first email and return the new head.
@@ -100,7 +100,7 @@ inbox* delete_at_end(inbox *head);
 inbox* delete_at_id(inbox *head, int id);
 
 /* ========================================================
- * MEMBER C: Search, Modification (search.c)
+ * Search, Modification (search.c)
  * ======================================================== */
 
 // Create the list of emails was sending by the same sender and return the h  ead of it.
@@ -119,7 +119,7 @@ inbox* edit_by_id(inbox *head, int id, char subject[32], char body[256]);
 inbox* mark_read_by_id(inbox *head, int id);
 
 /* ========================================================
- * MEMBER D: Sorting (sort.c)
+ * Sorting (sort.c)
  * ======================================================== */
 
 #include <stdint.h>
@@ -132,9 +132,9 @@ inbox* sort_by_date_asc(inbox *head);
 // Return the head of a sorted list
 inbox* sort_by_date_desc(inbox* head);
 
-/*===========================================================
- * MEMBER backend: create test cases to frontend (history.c)  
- *=========================================================== */
+/* ===========================================================
+ * Create test cases to frontend (history.c)  
+ * =========================================================== */
 
 // Stack head to use it in many places in history.c
 extern inbox *stack_head;

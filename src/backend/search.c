@@ -1,21 +1,23 @@
 #include "inbox.h"
 
 /*
- * Member C: Search & Modification
+ * Search & Modification
  */
 
 // List to create the emails was sending by a sender
 inbox* search_sender_list(inbox *new_head, Email email) {
     inbox *new;
-    static inbox *temp;
+    inbox *temp = new_head;
     new = (inbox*)malloc(sizeof(inbox));
     if(new == NULL) return NULL;
     new->email = email;
     new->next = NULL;
     if(new_head == NULL) {
         new_head = new;
-        temp = new;
     } else {
+        while(temp->next != NULL) {
+            temp = temp->next;
+        }
         temp->next = new;
         temp = new;
     }
@@ -25,15 +27,17 @@ inbox* search_sender_list(inbox *new_head, Email email) {
 // List to create the emails of the same subject 
 inbox* search_subject_list(inbox *new_head, Email email) {
     inbox *new;
-    static inbox *temp;
+    inbox *temp = new_head;
     new = (inbox*)malloc(sizeof(inbox));
     if(new == NULL) return NULL;
     new->email = email;
     new->next = NULL;
     if(new_head == NULL) {
         new_head = new;
-        temp = new;
     } else {
+        while(temp->next != NULL) {
+            temp = temp->next;
+        }
         temp->next = new;
         temp = new;
     }

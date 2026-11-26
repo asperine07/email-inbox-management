@@ -1,21 +1,23 @@
 #include "inbox.h"
 /*
- * Member A: Foundation & Memory Management
+ * Foundation & Memory Management
  */
 
 // I use this function to create a list that has only unread messages then return the head of it to use it in frontend part.
 //The static keyword is to preserving the temp varaible value to use it again then update it.
 inbox* list(inbox *new_head, Email email) {
     inbox *new;
-    static inbox *temp;
+    inbox *temp = new_head;
     new = (inbox*)malloc(sizeof(inbox));
     if(new == NULL) return NULL;
     new->email = email;
     new->next = NULL;
     if(new_head == NULL) {
         new_head = new;
-        temp = new;
     } else {
+        while(temp->next != NULL) {
+            temp = temp->next;
+        }
         temp->next = new;
         temp = new;
     }
