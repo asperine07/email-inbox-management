@@ -500,7 +500,7 @@ void fill_window(test_case **screen,WINDOW *scr,int select,int *position){
                         if (*flag_add==0){
                             continue;
                         }else{
-							mvprintw(0,0,"hello");
+							
                             add_case(&head_test,0,buff,0);//backend
 							first_0=head_test;
 							init_see(head_test, see_now);
@@ -610,8 +610,18 @@ void fill_window(test_case **screen,WINDOW *scr,int select,int *position){
 				save();
 	}
 
+
+
+
+
         refresh();
 	}
+
+
+    	    
+
+
+
 }
 
 void init_see_email(inbox *p, inbox **screen){
@@ -650,6 +660,9 @@ void in_sender(WINDOW *leg,char *c_name,int *flag){         //changed
     read_TUI(leg,c_name,32,x,y+1,flag);
     curs_set(0);
 
+
+
+
 }
 void in_subject(WINDOW *leg,char *c_name,int *flag){         //changed
     werase(leg);
@@ -667,7 +680,19 @@ void in_subject(WINDOW *leg,char *c_name,int *flag){         //changed
     read_TUI(leg,c_name,32,x,y+1,flag);
     curs_set(0);
 
+
+
+
 }
+
+
+
+
+
+
+
+
+
 
 void print_leg_email(WINDOW *leg){                           //changed
     werase(leg);
@@ -740,6 +765,8 @@ void print_count_unread(WINDOW *leg,int x){
 }	
 	
 	
+	
+
 
 void up_down_sort(WINDOW *leg){
     werase(leg);
@@ -751,6 +778,9 @@ void up_down_sort(WINDOW *leg){
     wattroff(leg,COLOR_PAIR(5));
     return;
 }
+
+
+
 
 
 void fill_window_email(inbox **screen,WINDOW *scr,int select_2,int *position){      //changed
@@ -988,17 +1018,16 @@ void fill_window_email(inbox **screen,WINDOW *scr,int select_2,int *position){  
 						
 
 				} else if(key=='d'||key=='D'){
-						main_head_phase->main_head=main_head_phase->main_head-=1;
-					    if(see_now[select_2-1]==main_head_phase->main_head && main_head_phase->main_head!=NULL){
+						main_head_phase->total_emails=main_head_phase->total_emails-1;
+					    if(see_now[select_2-1]==main_head_phase->main_head){
 							
-							main_head_phase->main_head=main_head_phase->main_head->next;
-							free(main_head_phase->main_head);
+							main_head_phase->main_head=delete_at_head(main_head_phase->main_head);
 							first=main_head_phase->main_head;
 							continue;
+						}else if(see_now[select_2-1]->next==NULL){
+							main_head_phase->main_head=delete_at_end(main_head_phase->main_head);
+						
 						}
-						if(main_head_phase->main_head==NULL){
-						continue;
-					}
 						delete_at_id(main_head_phase->main_head,see_now[select_2-1]->email.id); //backend
 						select_2=1;
 						total_steps_2=1;
@@ -1063,7 +1092,7 @@ void fill_window_email(inbox **screen,WINDOW *scr,int select_2,int *position){  
 					*phase=1;
 					return;
 				}else if(key=='m'){
-					see_now[select_2-1]->email.r_status=1;
+					mark_read_by_id(main_head_phase->main_head,see_now[select_2-1]->email.id);
 					first=see_now[0];
 					continue;
 				}else if(key=='c'){
@@ -1362,34 +1391,21 @@ void menu_inspect(int *phase){
 				strcpy(temp.s_name,buf_3);
 				main_head_phase->total_emails=main_head_phase->total_emails+1;
 				
-				if (passed!=NULL){
-					if(passed->next || pos==1){
-						if(passed!=main_head_phase->main_head){
-							main_head_phase->main_head=insert_at_id(main_head_phase->main_head,temp,passed->email.id,pos);
-						}else if (pos==0){
-							main_head_phase->main_head=insert_at_id(main_head_phase->main_head,temp,passed->next->email.id,1);
-							
-						}else{
-							main_head_phase->main_head=insert_at_id(main_head_phase->main_head,temp,passed->email.id,pos);
-							first=main_head_phase->main_head;
-						}
-						
-					
-					}else{
-						main_head_phase->main_head=insert_at_end(main_head_phase->main_head,temp);
-					}
-				}else {
+				if (passed==NULL|| (passed==main_head_phase->main_head && pos==1)){
 					main_head_phase->main_head=add_message(main_head_phase->main_head,temp);
-					first=main_head_phase->main_head;
+					first=main_head_phase->main_head;	
+				}else {
+					main_head_phase->main_head=insert_at_id(main_head_phase->main_head,temp,passed->email.id,pos);
 				}
 				*phase=2;
 				return;
-					
 		}
+					
+	}
 			
 				
 				
-	}
+	
 	free(Flag);
 }
 
@@ -1436,7 +1452,13 @@ int main(void) {
 			
 		}
 	}
-   
+
+
+
+
+
+    
+    
 endwin();
     return 0;
 
