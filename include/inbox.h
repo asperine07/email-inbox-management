@@ -8,20 +8,23 @@
 #include<string.h>
 
 // General structure of node
-typedef struct date {            
-    int year;                    
-    int month;                   
-    int day;                     
-} date;             
+typedef struct date {
+    int year;
+    int month;
+    int day;
+    int hour;
+    int minute;
+    int second;
+} date;
 
 // Email structure
-typedef struct Email {           
+typedef struct Email {
     int id;
     char s_name[32];
     char subject[32];
     char body[256];
     struct date r_date;
-    bool r_status; //true means email is readed, false means unreaded 
+    bool r_status; //true means email is readed, false means unreaded
 } Email;
 
 // The node structure
@@ -55,7 +58,7 @@ bool is_empty(inbox *head);
 
 // This function return a head of unread's list so you should create
 // a varaible (Attention: don't put the returned value at the original head).
-// The when you done with it call free_memory function and pass the created 
+// The when you done with it call free_memory function and pass the created
 // varaible in it to remove it and free heap
 inbox* unread_messages(inbox *head);
 
@@ -133,7 +136,7 @@ inbox* sort_by_date_asc(inbox *head);
 inbox* sort_by_date_desc(inbox* head);
 
 /* ===========================================================
- * Create test cases to frontend (history.c)  
+ * Create test cases to frontend (history.c)
  * =========================================================== */
 
 // Stack head to use it in many places in history.c
@@ -142,11 +145,11 @@ extern inbox *stack_head;
 // Remove varaible to decide when pop the stack
 extern int rm;
 
-// Push to the stack 
+// Push to the stack
 void push(inbox *current_head);
 
 // Pop from the stack and remove auto.
-// Berofe closing the program you should call free_all() to free the stack 
+// Berofe closing the program you should call free_all() to free the stack
 inbox* pop();
 
 // Add a case using head
