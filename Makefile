@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c99 -Iinclude
+CFLAGS = -Wextra -std=c99 -Iinclude
 LDFLAGS = -lncurses -lm
 
 TARGET = email_inbox
@@ -9,7 +9,7 @@ INC_DIR = include
 OBJ_DIR = obj
 
 BACKEND_SRCS = $(SRC_DIR)/backend/foundation.c \
-               $(SRC_DIR)/backend/history.c \
+			   $(SRC_DIR)/backend/history.c \
                $(SRC_DIR)/backend/insertion.c \
                $(SRC_DIR)/backend/search.c \
                $(SRC_DIR)/backend/sort.c
