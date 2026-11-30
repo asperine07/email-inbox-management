@@ -1,4 +1,7 @@
-# 📬 Email Inbox Management System
+<div align="center">
+  <img src="icon.png" alt="Email Inbox Management System Icon" width="140" />
+  <h1>Email Inbox Management System</h1>
+</div>
 
 > **Course Project:** Data Structures and Algorithms (ASD3) — Project 14
 > **Language:** C
