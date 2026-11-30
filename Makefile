@@ -1,6 +1,6 @@
 # ============================================================
 #  Cross-Platform Makefile
-#  Supports: Linux (gcc + ncurses) and Windows (MSYS2/MinGW64)
+#  Supports: Linux (gcc + ncurses) and Windows (MSYS2 UCRT64)
 # ============================================================
 
 CC      = gcc
@@ -15,14 +15,15 @@ OBJ_DIR = obj
 # OS Detection
 # ---------------------------------------------------------------------------
 ifeq ($(OS),Windows_NT)
-    # Running under MSYS2 / MinGW on Windows
+    # Running under MSYS2 UCRT64 on Windows
     EXE_EXT   = .exe
     RM        = rm -rf
     MKDIR     = mkdir -p
-    # ncurses on MSYS2/MinGW links as -lncurses (pdcurses not needed)
+    # ncurses on MSYS2 UCRT64 links as -lncurses (pdcurses not needed)
+    NCURSES_INC := $(if $(MSYSTEM_PREFIX),$(MSYSTEM_PREFIX)/include/ncurses,/ucrt64/include/ncurses)
     LDFLAGS   = -lncurses -lm
     # Suppress the "checking for target system" spam from some MinGW tools
-    CFLAGS   += -D_WIN32_WINNT=0x0601
+    CFLAGS   += -I$(NCURSES_INC) -D_WIN32_WINNT=0x0601 
 else
     # Linux / macOS
     EXE_EXT   =

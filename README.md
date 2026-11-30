@@ -131,6 +131,7 @@ typedef struct test_case {
 
 | Requirement | Purpose | Install Command |
 |---|---|---|
+| `git` | Version control (clone repo) | `sudo apt install git` / `sudo dnf install git` |
 | `gcc` | C compiler | `sudo apt install gcc` *(Debian/Ubuntu)* / `sudo dnf install gcc` *(Fedora)* |
 | `make` | Build tool | `sudo apt install make` / `sudo dnf install make` |
 | `libncurses-dev` | ncurses TUI library | `sudo apt install libncurses-dev` *(Debian/Ubuntu)* |
@@ -138,17 +139,17 @@ typedef struct test_case {
 
 **One-liner (Debian/Ubuntu):**
 ```bash
-sudo apt update && sudo apt install gcc make libncurses-dev
+sudo apt update && sudo apt install git gcc make libncurses-dev
 ```
 
 **One-liner (Fedora/RHEL):**
 ```bash
-sudo dnf install gcc make ncurses-devel
+sudo dnf install git gcc make ncurses-devel
 ```
 
 **One-liner (Arch Linux):**
 ```bash
-sudo pacman -S gcc make ncurses
+sudo pacman -S git gcc make ncurses
 ```
 
 ---
@@ -160,15 +161,16 @@ MSYS2 provides a Unix-like environment and package manager (`pacman`) on Windows
 | Requirement | Purpose |
 |---|---|
 | [MSYS2](https://www.msys2.org/) | Unix-like build environment for Windows |
-| `mingw-w64-x86_64-gcc` | MinGW-w64 C compiler |
-| `mingw-w64-x86_64-make` | GNU Make for Windows |
-| `mingw-w64-x86_64-ncurses` | ncurses library for Windows |
+| `git` | Version control (clone repo) |
+| `mingw-w64-ucrt-x86_64-gcc` | UCRT64 C compiler |
+| `mingw-w64-ucrt-x86_64-make` | GNU Make for Windows |
+| `mingw-w64-ucrt-x86_64-ncurses` | ncurses library for Windows |
 
 **Step-by-step:**
 
 1. **Download and install MSYS2** from [https://www.msys2.org/](https://www.msys2.org/)
 
-2. **Open the MSYS2 MINGW64 shell** (search "MSYS2 MINGW64" in the Start menu)
+2. **Open the MSYS2 UCRT64 shell** (search "MSYS2 UCRT64" in the Start menu)
 
 3. **Update the package database:**
    ```bash
@@ -178,10 +180,10 @@ MSYS2 provides a Unix-like environment and package manager (`pacman`) on Windows
 
 4. **Install the required tools:**
    ```bash
-   pacman -S mingw-w64-x86_64-gcc mingw-w64-x86_64-make mingw-w64-x86_64-ncurses
+   pacman -S git mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-make mingw-w64-ucrt-x86_64-ncurses
    ```
 
-5. **Clone the repository** (inside the MSYS2 MINGW64 shell):
+5. **Clone the repository** (inside the MSYS2 UCRT64 shell):
    ```bash
    git clone https://github.com/<your-org>/email-inbox-management.git
    cd email-inbox-management
@@ -189,13 +191,13 @@ MSYS2 provides a Unix-like environment and package manager (`pacman`) on Windows
 
 6. **Build and run** using the same commands as Linux (see below).
 
-> **Note:** Always use the **MSYS2 MINGW64** shell, not the standard Windows Command Prompt or PowerShell, as those don't have access to the installed tools.
+> **Note:** Always use the **MSYS2 UCRT64** shell, not the standard Windows Command Prompt or PowerShell, as those don't have access to the installed tools.
 
 ---
 
 ## 🔨 Building and Running
 
-The same commands work on **both Linux and Windows (MSYS2 MINGW64)**:
+The same commands work on **both Linux and Windows (MSYS2 UCRT64)**:
 
 ### Build
 ```bash
