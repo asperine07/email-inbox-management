@@ -445,7 +445,7 @@ void fill_window(test_case **screen,WINDOW *scr,int select,int *position){
 	return;
 }
 
-void test_case_meneu( int *phase){
+void test_case_menu( int *phase){
 	total_steps=1;
 	test_case *temp;
 	char buff[32];
@@ -455,7 +455,7 @@ void test_case_meneu( int *phase){
 	test_case *see_now[10];
 	test_case *test;
 
-	test=head_test;
+	test = head_test;
 
 	WINDOW *scroll =newwin(23,COLS*3/5,13,COLS/5);
 	WINDOW *legend =newwin(12,COLS-10,40,2);
@@ -1392,7 +1392,7 @@ int main(void) {
 	first_0=head_test;
 	while(1){
 		if(*phase_global==1){
-			test_case_meneu(phase_global);
+			test_case_menu(phase_global);
 			if(main_head_phase){
 				first=main_head_phase->main_head;
 			}
